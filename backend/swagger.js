@@ -11,7 +11,10 @@ const swaggerDocument = {
       "API REST per la prenotazione di campi sportivi. Progetto di Fondamenti del Web.",
   },
 
-  servers: [{ url: "http://localhost:3000", description: "Sviluppo locale" }],
+  servers: [
+    { url: "https://campolibero.onrender.com", description: "Online (Render)" },
+    { url: "http://localhost:3000", description: "Sviluppo locale" },
+  ],
 
   // Qui dichiariamo che alcune rotte vogliono il token JWT
   components: {
