@@ -1,0 +1,276 @@
+/* ===== 1. Variabili del tema ===== */
+:root {
+  --verde: #1d6f42;
+  --verde-chiaro: #2e9e5b;
+  --rosso: #c2410c;
+  --sfondo: #f4f6f5;
+  --bianco: #ffffff;
+  --bordo: #dde3e0;
+  --testo: #1c2b24;
+  --grigio: #6b7b74;
+  --raggio: 8px;
+  --ombra: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== 2. Reset e base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--sfondo);
+  color: var(--testo);
+  line-height: 1.5;
+}
+
+h2 {
+  margin-bottom: 6px;
+}
+
+h3 {
+  margin: 24px 0 10px 0;
+}
+
+a {
+  color: var(--verde);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== 3. Barra di navigazione ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--bianco);
+  border-bottom: 1px solid var(--bordo);
+  box-shadow: var(--ombra);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--verde);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  color: var(--testo);
+  font-weight: 600;
+}
+
+.menu span {
+  color: var(--grigio);
+  font-size: 14px;
+}
+
+/* ===== 4. Contenitori ===== */
+.contenuto {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.riquadro {
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  padding: 20px;
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-top: 4px solid var(--verde);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  padding: 16px;
+  width: 230px;
+  transition: transform 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  margin: 0 0 6px 0;
+}
+
+.card p {
+  color: var(--grigio);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.lista-campi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.riga {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+
+/* ===== 5. Bottoni ===== */
+button {
+  background: var(--verde);
+  color: var(--bianco);
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: #145232;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.riga button {
+  background: var(--rosso);
+}
+
+.riga button:hover {
+  background: #9a3412;
+}
+
+.link {
+  background: none;
+  color: var(--verde);
+  padding: 8px 0;
+  text-decoration: underline;
+}
+
+.link:hover {
+  background: none;
+}
+
+/* ===== 6. Form ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+input,
+select {
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid var(--bordo);
+  border-radius: 6px;
+  background: var(--bianco);
+  color: var(--testo);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--verde);
+}
+
+label {
+  font-weight: 600;
+}
+
+/* ===== 7. Messaggi ===== */
+.errore {
+  background: #fdecea;
+  color: #b42318;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+
+.ok {
+  background: #e3f2e9;
+  color: var(--verde);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+
+/* ===== 8. Griglia delle ore ===== */
+.griglia-ore {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ora {
+  padding: 14px 0;
+  font-weight: bold;
+}
+
+.libera {
+  background: var(--verde-chiaro);
+}
+
+.libera:hover:enabled {
+  background: var(--verde);
+}
+
+.occupata {
+  background: var(--rosso);
+}
+
+/* ===== 9. Schermi piccoli ===== */
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .riquadro {
+    max-width: 100%;
+  }
+
+  .riga {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
